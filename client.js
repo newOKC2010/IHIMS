@@ -294,9 +294,17 @@ socket.on("connect", (sockets) => {
                         console.log(res)
                     }
                 }
-            }    b
+            }
         } catch (err) {
+            console.log("SQL Error:", sql)
             console.log(err)
+            var error_data = {
+                "data": {"error": err.message, "sql": sql}, 
+                "id": socket.id, 
+                "data_type": "query_error", 
+                "key": key
+            }
+            socket.emit('query', JSON.stringify(error_data))
         }
     }
 
